@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Full-Stack Web Developer - Laravel & UI/UX Specialist</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="Portofolio profesional Full-Stack Web Developer spesialis Laravel, Livewire/Vue, integrasi API otomatisasi, dan optimasi UI/UX menggunakan pengujian SUS/PSSUQ.">
+    <meta name="keywords"
+        content="Full-Stack Developer, Laravel, PHP, Livewire, Vue.js, Tailwind CSS, MySQL, Payment Gateway, WhatsApp API, UI/UX Testing, SUS, Indonesia">
+    <meta name="author" content="Full-Stack Developer">
+
+    <!-- Google Fonts: Plus Jakarta Sans for Premium Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        },
+                        darkBg: '#090d16',
+                        cardBg: 'rgba(15, 23, 42, 0.45)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons for clean modern iconography -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom CSS for glassmorphism and subtle animations -->
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #090d16;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        .glass {
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-hover:hover {
+            background: rgba(15, 23, 42, 0.65);
+            border-color: rgba(99, 102, 241, 0.4);
+            box-shadow: 0 10px 30px -10px rgba(99, 102, 241, 0.15);
+            transform: translateY(-4px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #a5b4fc 0%, #6366f1 50%, #38bdf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glow-circle {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: 0;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #090d16;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #312e81;
+        }
+    </style>
+</head>
+
+<body class="relative min-h-screen">
+
+    <!-- Background Glowing Blobs -->
+    <div class="glow-circle bg-brand-600 w-[500px] h-[500px] top-[-100px] left-[-100px]"></div>
+    <div class="glow-circle bg-cyan-500 w-[400px] h-[400px] bottom-[20%] right-[-100px]"></div>
+    <div class="glow-circle bg-violet-600 w-[600px] h-[600px] top-[40%] left-[20%]"></div>
+
+    <!-- Header / Navbar -->
+    <header class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-6xl">
+        <nav class="glass rounded-2xl px-6 py-4 flex items-center justify-between shadow-2xl">
+            <div class="flex items-center space-x-2">
+                <div
+                    class="w-8 h-8 rounded-lg bg-gradient-to-tr from-brand-600 to-cyan-400 flex items-center justify-center font-extrabold text-white text-base">
+                    P
+                </div>
+                <span
+                    class="font-bold text-lg tracking-tight bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent">Portofolio.Aditya
+                    Putra</span>
+            </div>
+
+            <!-- Desktop Menu -->
+            <ul class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
+                <li><a href="#hero" class="hover:text-brand-500 transition-colors">Beranda</a></li>
+                <li><a href="#about" class="hover:text-brand-500 transition-colors">Tentang Saya</a></li>
+                <li><a href="#skills" class="hover:text-brand-500 transition-colors">Skills</a></li>
+                <li><a href="#projects" class="hover:text-brand-500 transition-colors">Showcase Proyek</a></li>
+                <li><a href="#contact" class="hover:text-brand-500 transition-colors">Hubungi</a></li>
+            </ul>
+
+            <div class="hidden md:flex items-center space-x-4">
+                <a href="#contact"
+                    class="bg-gradient-to-r from-brand-600 to-brand-700 hover:from-brand-500 hover:to-brand-600 text-white text-xs font-semibold px-4 py-2 rounded-xl transition-all shadow-lg shadow-brand-500/20 hover:scale-105 active:scale-95">
+                    Hubungi Saya
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-btn" class="md:hidden text-slate-300 hover:text-white focus:outline-none">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </nav>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu"
+            class="hidden md:hidden glass rounded-2xl mt-2 p-6 flex flex-col space-y-4 shadow-2xl text-center">
+            <a href="#hero" class="text-slate-300 hover:text-white py-2 border-b border-white/5">Beranda</a>
+            <a href="#about" class="text-slate-300 hover:text-white py-2 border-b border-white/5">Tentang Saya</a>
+            <a href="#skills" class="text-slate-300 hover:text-white py-2 border-b border-white/5">Skills</a>
+            <a href="#projects" class="text-slate-300 hover:text-white py-2 border-b border-white/5">Showcase Proyek</a>
+            <a href="#contact" class="text-slate-300 hover:text-white py-2">Hubungi</a>
+            <a href="#contact"
+                class="bg-brand-600 text-white font-semibold py-3 rounded-xl block mt-4 shadow-lg shadow-brand-500/20">
+                Hubungi Saya
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 md:px-8 pt-32 space-y-32">
+
+        <!-- 1. Hero Section -->
+        <section id="hero" class="relative min-h-[80vh] flex items-center justify-center py-12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center w-full">
+                <!-- Left Content -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left z-10">
+                    <div
+                        class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full glass border-brand-500/30 text-brand-500 text-xs font-semibold uppercase tracking-wider mx-auto lg:mx-0">
+                        <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
+                        <span>Tersedia untuk Freelance & Full-time</span>
+                    </div>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                        Transformasikan Ide Bisnis Anda Menjadi <span class="gradient-text">Sistem Digital</span>
+                        Berkinerja Tinggi
+                    </h1>
+                    <p class="text-base md:text-lg text-slate-400 max-w-xl mx-auto lg:mx-0 font-normal leading-relaxed">
+                        Halo, saya seorang <strong>Full-Stack Web Developer</strong> spesialis ekosistem PHP/Laravel.
+                        Saya membangun Sistem Informasi Manajemen yang aman, mengintegrasikan otomatisasi API (WhatsApp
+                        & Payment Gateway), serta memastikan antarmuka intuitif berbasis metode pengujian usabilitas
+                        terstandar (SUS/PSSUQ).
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                        <a href="#contact"
+                            class="w-full sm:w-auto bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-500 hover:to-indigo-500 text-white font-semibold px-8 py-4 rounded-2xl transition-all shadow-xl shadow-brand-600/30 hover:scale-105 active:scale-95 text-center">
+                            Diskusi Proyek Anda
+                        </a>
+                        <a href="#projects"
+                            class="w-full sm:w-auto glass hover:bg-white/5 border-white/10 hover:border-brand-500/50 text-slate-300 hover:text-white font-semibold px-8 py-4 rounded-2xl transition-all hover:scale-105 active:scale-95 text-center flex items-center justify-center gap-2">
+                            Lihat Portofolio <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Visual / Badges -->
+                <div class="lg:col-span-5 flex justify-center lg:justify-end z-10">
+                    <div class="relative w-80 h-80 md:w-96 md:h-96">
+                        <!-- Dynamic glow shapes behind floating cards -->
+                        <div
+                            class="absolute inset-0 bg-gradient-to-tr from-brand-500/20 to-cyan-500/20 rounded-3xl rotate-6 animate-pulse">
+                        </div>
+                        <div
+                            class="absolute inset-0 bg-gradient-to-bl from-violet-500/20 to-indigo-500/20 rounded-3xl -rotate-6">
+                        </div>
+
+                        <!-- Main Interactive Glass Card -->
+                        <div
+                            class="absolute inset-2 glass rounded-3xl p-8 flex flex-col justify-between shadow-2xl border-white/10">
+                            <div class="flex justify-between items-start">
+                                <div
+                                    class="w-12 h-12 rounded-2xl bg-brand-500/10 border border-brand-500/30 flex items-center justify-center text-brand-400">
+                                    <i data-lucide="code-2" class="w-6 h-6"></i>
+                                </div>
+                                <span
+                                    class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">Senior
+                                    Level</span>
+                            </div>
+
+                            <div class="space-y-4">
+                                <div class="space-y-1">
+                                    <h3 class="text-lg font-bold text-white">Full-Stack Architect</h3>
+                                    <p class="text-xs text-slate-400">Laravel • MySQL • Livewire • Tailwind</p>
+                                </div>
+                                <div class="grid grid-cols-2 gap-4 border-t border-white/10 pt-4">
+                                    <div>
+                                        <p class="text-[10px] uppercase tracking-wider text-slate-400">Optimasi Sistem
+                                        </p>
+                                        <p class="text-sm font-bold text-cyan-400">Hingga 90% Lebih Cepat</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-[10px] uppercase tracking-wider text-slate-400">Uji Kelayakan</p>
+                                        <p class="text-sm font-bold text-brand-400">Metode SUS / PSSUQ</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. About Me Section -->
+        <section id="about" class="scroll-mt-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Stats / Badges -->
+                <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+                    <div class="glass p-6 rounded-2xl text-center space-y-2 border-white/5">
+                        <div class="text-3xl font-extrabold text-brand-500">90%</div>
+                        <p class="text-xs font-medium text-slate-400 uppercase tracking-wider">Efisiensi Administrasi
+                        </p>
+                    </div>
+                    <div class="glass p-6 rounded-2xl text-center space-y-2 border-white/5">
+                        <div class="text-3xl font-extrabold text-cyan-400">82+</div>
+                        <p class="text-xs font-medium text-slate-400 uppercase tracking-wider">Skor SUS (Excellent)</p>
+                    </div>
+                    <div class="glass p-6 rounded-2xl text-center space-y-2 border-white/5">
+                        <div class="text-3xl font-extrabold text-violet-400">100%</div>
+                        <p class="text-xs font-medium text-slate-400 uppercase tracking-wider">Otomatisasi Pembayaran
+                        </p>
+                    </div>
+                    <div class="glass p-6 rounded-2xl text-center space-y-2 border-white/5">
+                        <div class="text-3xl font-extrabold text-emerald-400">24/7</div>
+                        <p class="text-xs font-medium text-slate-400 uppercase tracking-wider">Alert Sistem Aktif</p>
+                    </div>
+                </div>
+
+                <!-- Right Narrative -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div
+                        class="inline-flex items-center space-x-2 text-brand-500 text-xs font-semibold uppercase tracking-wider">
+                        <span>Tentang Saya</span>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-bold tracking-tight">
+                        Menjembatani Logika Kode dengan Kenyamanan Pengguna
+                    </h2>
+                    <div class="text-slate-400 space-y-4 leading-relaxed text-sm md:text-base">
+                        <p>
+                            Sebagai Full-Stack Web Developer, fokus saya tidak hanya menulis kode yang berjalan dengan
+                            baik di server, tetapi juga menciptakan solusi digital yang mempermudah operasional bisnis
+                            harian Anda. Dengan pengalaman merancang berbagai <strong>Sistem Informasi Manajemen
+                                (SIM)</strong>, saya mengombinasikan kekuatan backend PHP/Laravel dengan frontend modern
+                            dan otomatisasi pihak ketiga.
+                        </p>
+                        <p>
+                            Yang membedakan saya dari developer lain adalah komitmen saya terhadap kualitas pengalaman
+                            pengguna (UX). Saya tidak menebak-nebak kenyamanan pengguna; saya mengujinya secara ilmiah
+                            menggunakan metode <strong>System Usability Scale (SUS)</strong> atau <strong>PSSUQ</strong>
+                            untuk memastikan sistem yang saya bangun benar-benar ramah pengguna, mengurangi kurva
+                            pembelajaran staf Anda, dan meningkatkan efisiensi kerja.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Core Skills Section -->
+        <section id="skills" class="scroll-mt-24 space-y-12">
+            <div class="text-center max-w-2xl mx-auto space-y-4">
+                <span class="text-brand-500 text-xs font-semibold uppercase tracking-wider">Keahlian Utama</span>
+                <h2 class="text-3xl md:text-4xl font-bold tracking-tight">Kombinasi Tech Stack & Metodologi</h2>
+                <p class="text-slate-400 text-sm md:text-base">Alat dan teknologi terbaik yang saya gunakan untuk
+                    mewujudkan solusi digital tangguh bagi bisnis Anda.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Backend -->
+                <div
+                    class="glass p-6 rounded-2xl space-y-4 border-white/5 transition-all duration-300 hover:border-brand-500/30">
+                    <div
+                        class="w-10 h-10 rounded-xl bg-brand-500/10 border border-brand-500/30 flex items-center justify-center text-brand-400">
+                        <i data-lucide="server" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Backend Development</h3>
+                    <ul class="text-sm text-slate-400 space-y-2">
+                        <li class="flex items-center gap-2"><span
+                                class="w-1.5 h-1.5 rounded-full bg-brand-500"></span>Laravel (PHP)</li>
+                        <li class="flex items-center gap-2"><span
+                                class="w-1.5 h-1.5 rounded-full bg-brand-500"></span>MySQL & Database Design</li>
+                        <li class="flex items-center gap-2"><span
+                                class="w-1.5 h-1.5 rounded-full bg-brand-500"></span>Optimasi Query SQL</li>
+                        <li class="flex items-center gap-2"><span
+                                class="w-1.5 h-1.5 rounded-full bg-brand-500"></span>RESTful API Architecture</li>
+                    </ul>
+                </div>
+
+                <!-- Frontend -->
+                <div
+                    class="glass p-6 rounded-2xl space-y-4 border-white/5 transition-all duration-300 hover:border-cyan-500/30">
+                    <div
+                        class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+                        <i data-lucide="layout" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Frontend & UI</h3>
+                    <ul class="text-sm text-slate-400 space-y-2">
+                        <li class="flex items-center gap-2"><span
+                                class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>Laravel Livewire (Reaktif)</li>
+                        <li class="flex items-center gap-2"><span
+                                class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>Tailwind CSS & Bootstrap</li>
+                        <li class="flex items-center gap-2"><span
+                                class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>Vue.js (Component Design)</li>
+                        <li class="flex items-center gap-2"><span
+                                class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>Responsive Layouts</li>
+                    </ul>
+                </div>
+
+                <!-- Integrations -->
+                <div
+                    class="glass p-6 rounded-2xl space-y-4 border-white/5 transition-all duration-300 hover:border-violet-500/30">
+                    <div
+                        class="w-10 h-10 rounded-xl bg-violet-500/10 border border-violet-500/30 flex items-center justify-center text-violet-400">
+                        <i data-lucide="git-merge" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">API & Automations</h3>
+                    <ul class="text-sm text-slate-400 space-y-2">
+                        <li class="flex items-center gap-2"><span
+                                class="w-1.5 h-1.5 rounded-full bg-violet-400"></span>Payment Gateways (Midtrans/Xendit)
+                        </li>
+                        <li class="flex items-center gap-2"><span
+                                class="w-1.5 h-1.5 rounded-full bg-violet-400"></span>WhatsApp API Notification</li>
+                        <li class="flex items-center gap-2"><span
+                                class="w-1.5 h-1.5 rounded-full bg-violet-400"></span>Cron Jobs / Task Scheduler</li>
+                        <li class="flex items-center gap-2"><span
+                                class="w-1.5 h-1.5 rounded-full bg-violet-400"></span>Logistik API (RajaOngkir)</li>
+                    </ul>
+                </div>
+
+                <!-- UI/UX Testing -->
+                <div
+                    class="glass p-6 rounded-2xl space-y-4 border-white/5 transition-all duration-300 hover:border-pink-500/30">
+                    <div
+                        class="w-10 h-10 rounded-xl bg-pink-500/10 border border-pink-500/30 flex items-center justify-center text-pink-400">
+                        <i data-lucide="smile" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">UI/UX & Usability</h3>
+                    <ul class="text-sm text-slate-400 space-y-2">
+                        <li class="flex items-center gap-2"><span
+                                class="w-1.5 h-1.5 rounded-full bg-pink-400"></span>System Usability Scale (SUS)</li>
+                        <li class="flex items-center gap-2"><span
+                                class="w-1.5 h-1.5 rounded-full bg-pink-400"></span>Pengujian Kualitatif PSSUQ</li>
+                        <li class="flex items-center gap-2"><span
+                                class="w-1.5 h-1.5 rounded-full bg-pink-400"></span>Figma UI Design & Wireframing</li>
+                        <li class="flex items-center gap-2"><span
+                                class="w-1.5 h-1.5 rounded-full bg-pink-400"></span>Usability Testing & Iterasi</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Showcase Proyek Section -->
+        <section id="projects" class="scroll-mt-24 space-y-12">
+            <div class="text-center max-w-2xl mx-auto space-y-4">
+                <span class="text-brand-500 text-xs font-semibold uppercase tracking-wider">Showcase Proyek</span>
+                <h2 class="text-3xl md:text-4xl font-bold tracking-tight">Karya Berorientasi Solusi Masalah</h2>
+                <p class="text-slate-400 text-sm md:text-base">Melihat lebih dekat bagaimana saya mengatasi tantangan
+                    bisnis riil melalui implementasi fitur dan teknologi yang tepat.</p>
+            </div>
+
+            <!-- Project Cards Layout -->
+            <div class="space-y-12">
+
+                <!-- Project 1 -->
+                <div
+                    class="glass rounded-3xl p-6 md:p-10 border-white/5 hover:border-brand-500/20 transition-all duration-300">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                        <!-- Left Side: Title & Badges -->
+                        <div class="lg:col-span-4 space-y-4">
+                            <span
+                                class="px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/30 text-brand-400 text-xs font-semibold">Sistem
+                                Informasi Manajemen (SIM)</span>
+                            <h3 class="text-2xl font-bold text-white">KosKujang11A – Sistem Manajemen Kos Terintegrasi
+                            </h3>
+
+                            <div class="flex flex-wrap gap-2 pt-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs">Laravel</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs">MySQL</span>
+                                <span
+                                    class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs">Bootstrap</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs">WhatsApp
+                                    API</span>
+                            </div>
+
+                            <!-- Highlights box -->
+                            <div class="p-4 rounded-2xl bg-indigo-500/5 border border-indigo-500/10 space-y-2 mt-4">
+                                <div class="text-xs text-indigo-400 font-bold uppercase tracking-wider">Hasil Nyata:
+                                </div>
+                                <p class="text-sm text-slate-300 font-medium">90% Efisiensi Waktu Administrasi Pemilik
+                                </p>
+                                <p class="text-xs text-slate-400">Evaluasi SUS mendapatkan skor 82 (Kategori "Excellent"
+                                    - Sangat Mudah Digunakan).</p>
+                            </div>
+                        </div>
+
+                        <!-- Right Side: Problem -> Solution Details -->
+                        <div
+                            class="lg:col-span-8 space-y-6 border-t lg:border-t-0 lg:border-l border-white/10 pt-6 lg:pt-0 lg:pl-8">
+                            <!-- Problem -->
+                            <div class="space-y-2">
+                                <div class="flex items-center gap-2 text-red-400 font-semibold text-sm">
+                                    <i data-lucide="alert-circle" class="w-4 h-4"></i>
+                                    <span>Tantangan / Masalah</span>
+                                </div>
+                                <p class="text-slate-300 text-sm leading-relaxed">
+                                    Pengelolaan operasional kos, pencatatan arsip data penghuni (KTP, Surat Perjanjian),
+                                    pengingat tagihan bulanan, serta pelaporan keuangan masih dilakukan secara manual
+                                    menggunakan pembukuan fisik dan chat manual. Hal ini memakan waktu pemilik hingga
+                                    belasan jam per bulan dan rawan terjadi salah catat atau keterlambatan pembayaran.
+                                </p>
+                            </div>
+
+                            <!-- Solution -->
+                            <div class="space-y-2">
+                                <div class="flex items-center gap-2 text-emerald-400 font-semibold text-sm">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                                    <span>Solusi Digital</span>
+                                </div>
+                                <p class="text-slate-300 text-sm leading-relaxed">
+                                    Mengembangkan sistem informasi manajemen kos berbasis web (SIM Kos) terintegrasi
+                                    yang mendigitalisasi proses kearsipan, mengotomatisasi pengiriman invoice bulanan
+                                    via WhatsApp, dan menyediakan dashboard keuangan real-time.
+                                </p>
+                            </div>
+
+                            <!-- Key Features -->
+                            <div class="space-y-2">
+                                <div class="flex items-center gap-2 text-brand-400 font-semibold text-sm">
+                                    <i data-lucide="layers" class="w-4 h-4"></i>
+                                    <span>Fitur Utama</span>
+                                </div>
+                                <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 text-slate-300 text-sm">
+                                    <li class="flex items-start gap-2">
+                                        <i data-lucide="arrow-right-circle"
+                                            class="w-4 h-4 text-brand-400 shrink-0 mt-0.5"></i>
+                                        <span><strong>Arsip Digital & Dokumen:</strong> Penyimpanan KTP, kontrak sewa
+                                            digital, & status kepengurusan dokumen penyewa.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <i data-lucide="arrow-right-circle"
+                                            class="w-4 h-4 text-brand-400 shrink-0 mt-0.5"></i>
+                                        <span><strong>Billing Automation:</strong> Mengirim pengingat tagihan h-3
+                                            otomatis via WhatsApp dan kuitansi otomatis setelah bayar.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <i data-lucide="arrow-right-circle"
+                                            class="w-4 h-4 text-brand-400 shrink-0 mt-0.5"></i>
+                                        <span><strong>Dashboard Keuangan:</strong> Grafik real-time arus kas,
+                                            pengeluaran bulanan, dan tunggakan penghuni.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div
+                    class="glass rounded-3xl p-6 md:p-10 border-white/5 hover:border-cyan-500/20 transition-all duration-300">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                        <!-- Left Side: Title & Badges -->
+                        <div class="lg:col-span-4 space-y-4">
+                            <span
+                                class="px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-semibold">Integrasi
+                                API & Payment</span>
+                            <h3 class="text-2xl font-bold text-white">FutsalGo – Reservasi Lapangan Futsal Real-Time
+                            </h3>
+
+                            <div class="flex flex-wrap gap-2 pt-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs">Laravel</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs">Vue.js</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs">Tailwind
+                                    CSS</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs">Midtrans
+                                    Gateway</span>
+                            </div>
+
+                            <!-- Highlights box -->
+                            <div class="p-4 rounded-2xl bg-cyan-500/5 border border-cyan-500/10 space-y-2 mt-4">
+                                <div class="text-xs text-cyan-400 font-bold uppercase tracking-wider">Hasil Nyata:</div>
+                                <p class="text-sm text-slate-300 font-medium">0% Kasus Double-Booking Terjadi</p>
+                                <p class="text-xs text-slate-400">Reservasi instan terverifikasi otomatis dalam kurang
+                                    dari 5 detik.</p>
+                            </div>
+                        </div>
+
+                        <!-- Right Side: Problem -> Solution Details -->
+                        <div
+                            class="lg:col-span-8 space-y-6 border-t lg:border-t-0 lg:border-l border-white/10 pt-6 lg:pt-0 lg:pl-8">
+                            <!-- Problem -->
+                            <div class="space-y-2">
+                                <div class="flex items-center gap-2 text-red-400 font-semibold text-sm">
+                                    <i data-lucide="alert-circle" class="w-4 h-4"></i>
+                                    <span>Tantangan / Masalah</span>
+                                </div>
+                                <p class="text-slate-300 text-sm leading-relaxed">
+                                    Sistem pemesanan lapangan futsal tradisional sering mengalami masalah double-booking
+                                    jadwal akibat keterlambatan admin memproses chat konsumen. Selain itu, proses
+                                    konfirmasi pembayaran via transfer bank manual rawan manipulasi bukti transfer.
+                                </p>
+                            </div>
+
+                            <!-- Solution -->
+                            <div class="space-y-2">
+                                <div class="flex items-center gap-2 text-emerald-400 font-semibold text-sm">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                                    <span>Solusi Digital</span>
+                                </div>
+                                <p class="text-slate-300 text-sm leading-relaxed">
+                                    Membangun aplikasi reservasi lapangan futsal berbasis web yang terhubung langsung
+                                    dengan Payment Gateway dan sistem pengunci jadwal otomatis jika transaksi sedang
+                                    berlangsung.
+                                </p>
+                            </div>
+
+                            <!-- Key Features -->
+                            <div class="space-y-2">
+                                <div class="flex items-center gap-2 text-brand-400 font-semibold text-sm">
+                                    <i data-lucide="layers" class="w-4 h-4"></i>
+                                    <span>Fitur Utama</span>
+                                </div>
+                                <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 text-slate-300 text-sm">
+                                    <li class="flex items-start gap-2">
+                                        <i data-lucide="arrow-right-circle"
+                                            class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5"></i>
+                                        <span><strong>Kalender Real-time:</strong> Kalender visual interaktif yang
+                                            menampilkan ketersediaan slot jam dan memblokir slot ketika diklik
+                                            sewa.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <i data-lucide="arrow-right-circle"
+                                            class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5"></i>
+                                        <span><strong>Instant Payment Gateway:</strong> Integrasi Virtual Account, QRIS,
+                                            & e-Wallet untuk verifikasi pembayaran langsung.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <i data-lucide="arrow-right-circle"
+                                            class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5"></i>
+                                        <span><strong>Auto-generated WhatsApp Receipt:</strong> Mengirim struk dan kode
+                                            unik akses lapangan instan setelah lunas.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 5. Call to Action Section -->
+        <section id="contact" class="scroll-mt-24 pb-12">
+            <div class="relative rounded-3xl glass p-8 md:p-12 overflow-hidden border-white/5">
+                <div class="absolute inset-0 bg-gradient-to-tr from-brand-600/10 via-transparent to-cyan-500/10"></div>
+
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-4">
+                        <h2 class="text-3xl md:text-4xl font-extrabold text-white leading-tight">
+                            Siap Mengakselerasi Bisnis Anda dengan Solusi Digital Berkelas?
+                        </h2>
+                        <p class="text-slate-400 text-sm md:text-base leading-relaxed">
+                            Apakah Anda sedang mencari developer yang tepat untuk mengotomatisasi sistem operasional
+                            perusahaan, mengintegrasikan sistem pembayaran, atau ingin berdiskusi mengenai studi
+                            kelayakan UI/UX untuk aplikasi Anda? Let's connect!
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                            <a href="https://wa.me/62xxxxxxxxxxx?text=Halo,%20saya%20tertarik%20untuk%20berdiskusi%20mengenai%20proyek%20sistem%20informasi/aplikasi%20web%20dengan%20Anda."
+                                target="_blank" rel="noopener"
+                                class="bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold px-6 py-4 rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-[#25D366]/20 transition-transform hover:scale-105 active:scale-95">
+                                <i data-lucide="message-circle" class="w-5 h-5"></i> Hubungi via WhatsApp
+                            </a>
+                            <a href="mailto:namaemailAnda@domain.com?subject=Tanya%20Proyek%20Pengembangan%20Web"
+                                class="glass hover:bg-white/5 text-slate-300 hover:text-white font-bold px-6 py-4 rounded-xl flex items-center justify-center gap-2 transition-transform hover:scale-105 active:scale-95 border-white/10">
+                                <i data-lucide="mail" class="w-5 h-5"></i> Kirim Email
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Compact Mockup Contact Form -->
+                    <div class="lg:col-span-5 bg-slate-900/50 border border-white/10 rounded-2xl p-6 space-y-4">
+                        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                            <i data-lucide="send" class="w-5 h-5 text-brand-400"></i> Kirim Pesan Cepat
+                        </h3>
+                        <form class="space-y-4"
+                            onsubmit="event.preventDefault(); alert('Ini adalah tampilan prototipe portofolio Anda. Tombol kirim berfungsi penuh saat dihubungkan ke backend backend Laravel/API.');">
+                            <div>
+                                <label for="name" class="block text-xs font-semibold text-slate-400 mb-1">Nama /
+                                    Perusahaan</label>
+                                <input type="text" id="name" placeholder="John Doe" required
+                                    class="w-full bg-slate-800/80 border border-slate-700 rounded-lg px-3.5 py-2 text-sm text-white focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500">
+                            </div>
+                            <div>
+                                <label for="msg" class="block text-xs font-semibold text-slate-400 mb-1">Pesan
+                                    Proyek</label>
+                                <textarea id="msg" rows="3" placeholder="Saya ingin membuat sistem informasi..."
+                                    required
+                                    class="w-full bg-slate-800/80 border border-slate-700 rounded-lg px-3.5 py-2 text-sm text-white focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500"></textarea>
+                            </div>
+                            <button type="submit"
+                                class="w-full bg-brand-600 hover:bg-brand-500 text-white font-semibold py-2.5 rounded-lg text-sm transition-all shadow-md">
+                                Kirim Pertanyaan
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 py-8 text-center text-xs text-slate-500">
+        <p>© 2026 Portofolio.Dev. All rights reserved. Didesain dengan estetika modern & metodologi UX teruji.</p>
+    </footer>
+
+    <!-- Interactive script to trigger Lucide Icons & Responsive Nav Menu Toggle -->
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Responsive Mobile Menu
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close menu on link click
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+
+</html>
